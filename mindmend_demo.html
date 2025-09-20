@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 MindMend - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #4A90E2;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .input-section {
+            margin-bottom: 30px;
+        }
+        
+        .input-section label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .input-section textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+        
+        .input-section textarea:focus {
+            outline: none;
+            border-color: #4A90E2;
+        }
+        
+        .analyze-btn {
+            background: linear-gradient(135deg, #4A90E2, #357ABD);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+        
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(74, 144, 226, 0.3);
+        }
+        
+        .analyze-btn:active {
+            transform: translateY(0);
+        }
+        
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #4A90E2;
+            display: none;
+        }
+        
+        .emotion-result {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .emotion-result h2 {
+            color: #4A90E2;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .confidence {
+            background: #e3f2fd;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            color: #1976d2;
+        }
+        
+        .suggestions {
+            margin-top: 25px;
+        }
+        
+        .suggestion-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #4A90E2;
+        }
+        
+        .suggestion-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .suggestion-box p, .suggestion-box li {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .suggestion-box ul {
+            margin-left: 20px;
+        }
+        
+        .crisis-warning {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .crisis-warning h3 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+        
+        .crisis-warning p {
+            color: #d32f2f;
+            font-weight: 500;
+        }
+        
+        .privacy-notice {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            background: #e8f5e8;
+            border-radius: 10px;
+            color: #2e7d32;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 MindMend</h1>
+            <p>AI-Powered Mental Health Assistant - Demo</p>
+        </div>
+        
+        <div class="input-section">
+            <label for="moodInput">💬 How are you feeling today?</label>
+            <textarea 
+                id="moodInput" 
+                placeholder="Type your thoughts, feelings, or describe your current mood... For example: 'I feel excited about starting this new project' or 'I'm feeling overwhelmed with work lately'"
+            ></textarea>
+        </div>
+        
+        <button class="analyze-btn" onclick="analyzeMood()">
+            🎯 Analyze My Mood
+        </button>
+        
+        <div id="results" class="results">
+            <!-- Results will be displayed here -->
+        </div>
+        
+        <div class="privacy-notice">
+            🛡️ Privacy Protected: Your text is analyzed locally in your browser. Nothing is sent to external servers.
+        </div>
+    </div>
+
+    <script>
+        // Simple emotion analysis using keyword matching
+        const emotionKeywords = {
+            happy: ['happy', 'joy', 'excited', 'great', 'wonderful', 'amazing', 'fantastic', 'good', 'excellent', 'cheerful', 'delighted', 'thrilled', 'elated', 'optimistic', 'positive'],
+            sad: ['sad', 'depressed', 'down', 'upset', 'miserable', 'unhappy', 'gloomy', 'melancholy', 'blue', 'dejected', 'heartbroken', 'disappointed', 'grief', 'sorrow'],
+            angry: ['angry', 'mad', 'furious', 'irritated', 'annoyed', 'frustrated', 'rage', 'pissed', 'livid', 'outraged', 'enraged', 'hostile', 'resentful', 'bitter'],
+            anxious: ['anxious', 'worried', 'nervous', 'stressed', 'panic', 'fear', 'afraid', 'overwhelmed', 'tense', 'uneasy', 'restless', 'concerned', 'frightened', 'terrified'],
+            neutral: ['okay', 'fine', 'normal', 'regular', 'usual', 'alright', 'decent', 'average', 'calm', 'peaceful']
+        };
+
+        const suggestions = {
+            happy: {
+                message: "Wonderful! It's great to see you feeling positive today! 😊",
+                breathing: "Gratitude Breathing: Breathe in deeply for 4 counts while thinking of something you're grateful for, then exhale slowly for 6 counts.",
+                activities: [
+                    "Share your joy with someone you care about",
+                    "Write down what made you happy today in a gratitude journal",
+                    "Take a moment to savor and appreciate this good feeling",
+                    "Do something creative to express your positive energy",
+                    "Plan something fun for the near future"
+                ]
+            },
+            sad: {
+                message: "I understand you're going through a difficult time. It's okay to feel sad - your emotions are valid. 💙",
+                breathing: "Calming Breath: Inhale gently for 4 counts, hold for 7 counts, then exhale very slowly for 8 counts. This activates your body's relaxation response.",
+                activities: [
+                    "Reach out to a trusted friend or family member",
+                    "Do something small that usually brings you comfort",
+                    "Write about your feelings in a journal",
+                    "Take a warm bath or shower",
+                    "Remember that this difficult feeling will pass",
+                    "Practice self-compassion - treat yourself as you would a good friend"
+                ]
+            },
+            angry: {
+                message: "Anger is a completely valid emotion. Let's find healthy ways to process and release it. 🔥",
+                breathing: "Cooling Breath: Inhale slowly and deeply through your nose, pause briefly, then exhale very slowly through your mouth. Repeat until you feel calmer.",
+                activities: [
+                    "Take a 10-15 minute walk to cool down and clear your head",
+                    "Write about what's making you angry without censoring yourself",
+                    "Do some physical exercise to release built-up tension",
+                    "Practice the STOP technique: Stop, Take a breath, Observe, Proceed mindfully",
+                    "Talk to someone you trust about what's bothering you",
+                    "Try progressive muscle relaxation"
+                ]
+            },
+            anxious: {
+                message: "Anxiety can feel overwhelming, but you're stronger than you know. Let's work through this together. 🌱",
+                breathing: "Box Breathing: Inhale for 4 counts, hold for 4 counts, exhale for 4 counts, hold empty for 4 counts. Repeat this calming pattern.",
+                activities: [
+                    "Try the 5-4-3-2-1 grounding technique: Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste",
+                    "Do some gentle stretching or yoga",
+                    "Write down your worries and challenge them with evidence",
+                    "Focus on what you can control right now",
+                    "Practice mindfulness or meditation for a few minutes",
+                    "Take a warm shower or bath to relax your body"
+                ]
+            },
+            neutral: {
+                message: "You seem to be in a balanced emotional state today. This is a great time for self-reflection! ⚖️",
+                breathing: "Mindful Breathing: Simply focus on your natural breath without trying to change it. Notice the sensation of air flowing in and out.",
+                activities: [
+                    "Check in with yourself - how are you really feeling beneath the surface?",
+                    "Set a small, achievable goal for today",
+                    "Practice gratitude by thinking of three things you appreciate",
+                    "Do something creative or learn something new",
+                    "Connect with a friend or family member",
+                    "Take a mindful walk in nature"
+                ]
+            }
+        };
+
+        const crisisKeywords = ['suicide', 'kill myself', 'end it all', 'want to die', 'no point living', 'harm myself', 'hurt myself', 'can\'t go on', 'hopeless', 'worthless'];
+
+        function analyzeMood() {
+            const input = document.getElementById('moodInput').value.trim();
+            const resultsDiv = document.getElementById('results');
+            
+            if (!input) {
+                alert('Please enter some text to analyze your mood.');
+                return;
+            }
+            
+            // Check for crisis indicators
+            const inputLower = input.toLowerCase();
+            const crisisDetected = crisisKeywords.some(keyword => inputLower.includes(keyword));
+            
+            if (crisisDetected) {
+                showCrisisResources(resultsDiv);
+                return;
+            }
+            
+            // Analyze emotion
+            const result = analyzeEmotion(input);
+            displayResults(result, resultsDiv);
+        }
+
+        function analyzeEmotion(text) {
+            const textLower = text.toLowerCase();
+            const emotionScores = {};
+            
+            // Count keywords for each emotion
+            for (const [emotion, keywords] of Object.entries(emotionKeywords)) {
+                let score = 0;
+                for (const keyword of keywords) {
+                    const regex = new RegExp('\\b' + keyword + '\\b', 'g');
+                    const matches = (textLower.match(regex) || []).length;
+                    score += matches;
+                    
+                    // Add partial matches
+                    if (textLower.includes(keyword)) {
+                        score += 0.5;
+                    }
+                }
+                emotionScores[emotion] = score;
+            }
+            
+            // Find dominant emotion
+            let detectedEmotion = 'neutral';
+            let confidence = 0.3;
+            
+            const maxScore = Math.max(...Object.values(emotionScores));
+            if (maxScore > 0) {
+                detectedEmotion = Object.keys(emotionScores).find(key => emotionScores[key] === maxScore);
+                const totalScore = Object.values(emotionScores).reduce((sum, score) => sum + score, 0);
+                confidence = Math.min(emotionScores[detectedEmotion] / totalScore, 0.95);
+            }
+            
+            return {
+                emotion: detectedEmotion,
+                confidence: confidence,
+                text: text
+            };
+        }
+
+        function displayResults(result, container) {
+            const emotion = result.emotion;
+            const suggestion = suggestions[emotion];
+            
+            container.innerHTML = `
+                <div class="emotion-result">
+                    <h2>Detected Emotion: ${emotion.charAt(0).toUpperCase() + emotion.slice(1)}</h2>
+                    <div class="confidence">Confidence: ${(result.confidence * 100).toFixed(0)}%</div>
+                </div>
+                
+                <div class="suggestions">
+                    <div class="suggestion-box">
+                        <h3>💭 Personal Message</h3>
+                        <p>${suggestion.message}</p>
+                    </div>
+                    
+                    <div class="suggestion-box">
+                        <h3>🫁 Breathing Exercise</h3>
+                        <p>${suggestion.breathing}</p>
+                    </div>
+                    
+                    <div class="suggestion-box">
+                        <h3>🎯 Recommended Activities</h3>
+                        <ul>
+                            ${suggestion.activities.map(activity => `<li>${activity}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            container.style.display = 'block';
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showCrisisResources(container) {
+            container.innerHTML = `
+                <div class="crisis-warning">
+                    <h3>⚠️ Important Notice</h3>
+                    <p>We're concerned about you. Please reach out for help immediately.</p>
+                </div>
+                
+                <div class="suggestion-box">
+                    <h3>🆘 Crisis Resources - Please Contact:</h3>
+                    <ul>
+                        <li><strong>National Suicide Prevention Lifeline:</strong> 988</li>
+                        <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+                        <li><strong>NAMI Helpline:</strong> 1-800-950-NAMI (6264)</li>
+                        <li><strong>Emergency Services:</strong> 911</li>
+                    </ul>
+                </div>
+                
+                <div class="suggestion-box">
+                    <h3>💙 Immediate Steps</h3>
+                    <ul>
+                        <li>Stay with someone you trust</li>
+                        <li>Go to your nearest emergency room</li>
+                        <li>Call a trusted friend or family member</li>
+                        <li>Remember: These intense feelings will pass</li>
+                        <li>You are not alone, and help is available</li>
+                    </ul>
+                </div>
+            `;
+            
+            container.style.display = 'block';
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Allow Enter key to submit (Shift+Enter for new line)
+        document.getElementById('moodInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                analyzeMood();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Streamlit
+.streamlit/
+
+# Data files
+*.db
+*.sqlite
+*.csv
+data/
+logs/
+
+# ML Models (large files)
+models/
+*.model
+*.pkl
+*.h5
+
+# Audio/Video files
+*.wav
+*.mp3
+*.mp4
+*.avi
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment variables
+.env
+.env.local
+
+# Debug files
+debug_imports.py
