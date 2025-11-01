@@ -1,0 +1,282 @@
+[
+  {
+    "text": "I am so happy today!",
+    "emotion": "joy"
+  },
+  {
+    "text": "This is amazing!",
+    "emotion": "joy"
+  },
+  {
+    "text": "I love this feeling",
+    "emotion": "joy"
+  },
+  {
+    "text": "What a wonderful day!",
+    "emotion": "joy"
+  },
+  {
+    "text": "I'm thrilled about this",
+    "emotion": "joy"
+  },
+  {
+    "text": "This makes me so cheerful",
+    "emotion": "joy"
+  },
+  {
+    "text": "I'm over the moon!",
+    "emotion": "joy"
+  },
+  {
+    "text": "I feel elated",
+    "emotion": "joy"
+  },
+  {
+    "text": "This is fantastic news",
+    "emotion": "joy"
+  },
+  {
+    "text": "I'm on cloud nine",
+    "emotion": "joy"
+  },
+  {
+    "text": "I am so angry right now",
+    "emotion": "anger"
+  },
+  {
+    "text": "This is absolutely infuriating",
+    "emotion": "anger"
+  },
+  {
+    "text": "I hate this situation",
+    "emotion": "anger"
+  },
+  {
+    "text": "This makes me furious",
+    "emotion": "anger"
+  },
+  {
+    "text": "I'm livid about this",
+    "emotion": "anger"
+  },
+  {
+    "text": "This is so frustrating",
+    "emotion": "anger"
+  },
+  {
+    "text": "I'm really pissed off",
+    "emotion": "anger"
+  },
+  {
+    "text": "This is making me irate",
+    "emotion": "anger"
+  },
+  {
+    "text": "I can't stand this anymore",
+    "emotion": "anger"
+  },
+  {
+    "text": "This is outrageous",
+    "emotion": "anger"
+  },
+  {
+    "text": "I feel so sad and lonely",
+    "emotion": "sadness"
+  },
+  {
+    "text": "I'm really depressed today",
+    "emotion": "sadness"
+  },
+  {
+    "text": "This is heartbreaking",
+    "emotion": "sadness"
+  },
+  {
+    "text": "I feel down in the dumps",
+    "emotion": "sadness"
+  },
+  {
+    "text": "I'm feeling blue",
+    "emotion": "sadness"
+  },
+  {
+    "text": "This is so disappointing",
+    "emotion": "sadness"
+  },
+  {
+    "text": "I'm heartbroken",
+    "emotion": "sadness"
+  },
+  {
+    "text": "I feel melancholy",
+    "emotion": "sadness"
+  },
+  {
+    "text": "I'm grieving",
+    "emotion": "sadness"
+  },
+  {
+    "text": "This makes me feel hopeless",
+    "emotion": "sadness"
+  },
+  {
+    "text": "I'm so scared right now",
+    "emotion": "fear"
+  },
+  {
+    "text": "This is terrifying",
+    "emotion": "fear"
+  },
+  {
+    "text": "I'm afraid of what might happen",
+    "emotion": "fear"
+  },
+  {
+    "text": "This makes me anxious",
+    "emotion": "fear"
+  },
+  {
+    "text": "I'm worried sick",
+    "emotion": "fear"
+  },
+  {
+    "text": "This is frightening",
+    "emotion": "fear"
+  },
+  {
+    "text": "I feel panicked",
+    "emotion": "fear"
+  },
+  {
+    "text": "I'm nervous about the outcome",
+    "emotion": "fear"
+  },
+  {
+    "text": "This is unnerving",
+    "emotion": "fear"
+  },
+  {
+    "text": "I'm apprehensive",
+    "emotion": "fear"
+  },
+  {
+    "text": "This is absolutely disgusting",
+    "emotion": "disgust"
+  },
+  {
+    "text": "I feel nauseated by this",
+    "emotion": "disgust"
+  },
+  {
+    "text": "This is revolting",
+    "emotion": "disgust"
+  },
+  {
+    "text": "I'm repulsed",
+    "emotion": "disgust"
+  },
+  {
+    "text": "This is sickening",
+    "emotion": "disgust"
+  },
+  {
+    "text": "I feel grossed out",
+    "emotion": "disgust"
+  },
+  {
+    "text": "This is repellent",
+    "emotion": "disgust"
+  },
+  {
+    "text": "I'm turned off by this",
+    "emotion": "disgust"
+  },
+  {
+    "text": "This is abhorrent",
+    "emotion": "disgust"
+  },
+  {
+    "text": "I feel queasy",
+    "emotion": "disgust"
+  },
+  {
+    "text": "I'm shocked by this news",
+    "emotion": "surprise"
+  },
+  {
+    "text": "This is unexpected",
+    "emotion": "surprise"
+  },
+  {
+    "text": "I'm amazed by this",
+    "emotion": "surprise"
+  },
+  {
+    "text": "This is astonishing",
+    "emotion": "surprise"
+  },
+  {
+    "text": "I'm stunned",
+    "emotion": "surprise"
+  },
+  {
+    "text": "This took me by surprise",
+    "emotion": "surprise"
+  },
+  {
+    "text": "I'm flabbergasted",
+    "emotion": "surprise"
+  },
+  {
+    "text": "This is mind-blowing",
+    "emotion": "surprise"
+  },
+  {
+    "text": "I'm caught off guard",
+    "emotion": "surprise"
+  },
+  {
+    "text": "This is incredible",
+    "emotion": "surprise"
+  },
+  {
+    "text": "It's just an ordinary day",
+    "emotion": "neutral"
+  },
+  {
+    "text": "I don't have strong feelings about this",
+    "emotion": "neutral"
+  },
+  {
+    "text": "This is neither good nor bad",
+    "emotion": "neutral"
+  },
+  {
+    "text": "I'm indifferent",
+    "emotion": "neutral"
+  },
+  {
+    "text": "This is routine",
+    "emotion": "neutral"
+  },
+  {
+    "text": "I feel balanced",
+    "emotion": "neutral"
+  },
+  {
+    "text": "This is standard",
+    "emotion": "neutral"
+  },
+  {
+    "text": "I'm calm",
+    "emotion": "neutral"
+  },
+  {
+    "text": "This is normal",
+    "emotion": "neutral"
+  },
+  {
+    "text": "I'm composed",
+    "emotion": "neutral"
+  }
+]

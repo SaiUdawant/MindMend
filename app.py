@@ -359,52 +359,147 @@ def show_face_analysis():
     """Display facial emotion analysis page"""
     st.header("📸 Facial Emotion Analysis")
     
-    available_cameras = [i for i in range(3) if is_camera_available(i)]
+    # Add tabs for different input methods
+    tab1, tab2 = st.tabs(["📸 Camera Capture", "📤 Upload Image"])
     
-    if not available_cameras:
-        st.error("❌ No camera detected.")
-        return
-    
-    st.success("✅ Camera ready!")
-    
-    capture_duration = st.slider("Capture duration (seconds)", 2, 5, 3)
-    
-    if st.button("📷 Capture & Analyze", type="primary"):
-        countdown_placeholder = st.empty()
+    with tab1:
+        st.subheader("Live Camera Analysis")
         
-        for i in range(3, 0, -1):
-            countdown_placeholder.markdown(f"### Camera activates in {i}...")
-            time.sleep(1)
+        available_cameras = [i for i in range(3) if is_camera_available(i)]
         
-        countdown_placeholder.markdown("### 📸 Capturing now!")
+        if not available_cameras:
+            st.warning("No camera detected. You can still upload an image for analysis.")
+        else:
+            st.success("✅ Camera ready!")
+            
+            # Add Streamlit's built-in camera input
+            st.markdown("### Take a photo with your camera:")
+            camera_image = st.camera_input("Take a picture", key="camera_input")
+            
+            if camera_image:
+                st.info("📸 Photo captured! Analyzing your facial expression...")
+                with st.spinner("Analyzing facial expression..."):
+                    try:
+                        # Convert the uploaded file to OpenCV format
+                        import cv2
+                        import numpy as np
+                        from PIL import Image
+                        
+                        # Convert UploadedFile to numpy array
+                        bytes_data = camera_image.getvalue()
+                        np_array = np.frombuffer(bytes_data, np.uint8)
+                        frame = cv2.imdecode(np_array, cv2.IMREAD_COLOR)
+                        
+                        # Analyze the frame
+                        result = st.session_state.face_analyzer.analyze_face(frame=frame)
+                        
+                        if result.get('analysis_success'):
+                            display_emotion_results(result, 'face')
+                            st.info(f"👤 {result.get('faces_detected', 0)} face(s) detected")
+                            
+                            suggestions = st.session_state.suggestions_engine.get_suggestions(
+                                emotion=result['emotion'],
+                                intensity=result.get('intensity', 'moderate'),
+                                confidence=result['confidence']
+                            )
+                            
+                            display_suggestions(suggestions)
+                            
+                            st.session_state.data_manager.save_mood_entry(
+                                analysis_result=result,
+                                analysis_type='face',
+                                suggestions=suggestions
+                            )
+                        else:
+                            st.error(f"Analysis failed: {result.get('error')}")
+                    except Exception as e:
+                        st.error(f"Camera analysis failed: {e}")
+            
+            # Keep the original camera capture method as well
+            st.markdown("---")
+            st.subheader("Timed Camera Capture")
+            capture_duration = st.slider("Capture duration (seconds)", 2, 5, 3)
+            
+            if st.button("📷 Capture & Analyze", type="primary"):
+                countdown_placeholder = st.empty()
+                
+                for i in range(3, 0, -1):
+                    countdown_placeholder.markdown(f"### Camera activates in {i}...")
+                    time.sleep(1)
+                
+                countdown_placeholder.markdown("### 📸 Capturing now!")
+                
+                try:
+                    with st.spinner("Analyzing facial expression..."):
+                        result = st.session_state.face_analyzer.analyze_face(camera_duration=capture_duration)
+                    
+                    countdown_placeholder.empty()
+                    
+                    if result.get('analysis_success'):
+                        display_emotion_results(result, 'face')
+                        st.info(f"👤 {result.get('faces_detected', 0)} face(s) detected")
+                        
+                        suggestions = st.session_state.suggestions_engine.get_suggestions(
+                            emotion=result['emotion'],
+                            intensity=result.get('intensity', 'moderate'),
+                            confidence=result['confidence']
+                        )
+                        
+                        display_suggestions(suggestions)
+                        
+                        st.session_state.data_manager.save_mood_entry(
+                            analysis_result=result,
+                            analysis_type='face',
+                            suggestions=suggestions
+                        )
+                    else:
+                        st.error(f"Analysis failed: {result.get('error')}")
+                except Exception as e:
+                    st.error(f"Camera capture failed: {e}")
+    
+    with tab2:
+        st.subheader("Upload Image for Analysis")
+        st.markdown("### Upload a photo for emotion analysis:")
+        uploaded_file = st.file_uploader("Choose an image file", type=["jpg", "jpeg", "png"])
         
-        try:
+        if uploaded_file:
+            st.info("📁 Image uploaded! Analyzing facial expression...")
             with st.spinner("Analyzing facial expression..."):
-                result = st.session_state.face_analyzer.analyze_face(camera_duration=capture_duration)
-            
-            countdown_placeholder.empty()
-            
-            if result.get('analysis_success'):
-                display_emotion_results(result, 'face')
-                st.info(f"👤 {result.get('faces_detected', 0)} face(s) detected")
-                
-                suggestions = st.session_state.suggestions_engine.get_suggestions(
-                    emotion=result['emotion'],
-                    intensity=result.get('intensity', 'moderate'),
-                    confidence=result['confidence']
-                )
-                
-                display_suggestions(suggestions)
-                
-                st.session_state.data_manager.save_mood_entry(
-                    analysis_result=result,
-                    analysis_type='face',
-                    suggestions=suggestions
-                )
-            else:
-                st.error(f"Analysis failed: {result.get('error')}")
-        except Exception as e:
-            st.error(f"Camera capture failed: {e}")
+                try:
+                    # Convert the uploaded file to OpenCV format
+                    import cv2
+                    import numpy as np
+                    from PIL import Image
+                    
+                    # Convert UploadedFile to numpy array
+                    bytes_data = uploaded_file.getvalue()
+                    np_array = np.frombuffer(bytes_data, np.uint8)
+                    frame = cv2.imdecode(np_array, cv2.IMREAD_COLOR)
+                    
+                    # Analyze the frame
+                    result = st.session_state.face_analyzer.analyze_face(frame=frame)
+                    
+                    if result.get('analysis_success'):
+                        display_emotion_results(result, 'face')
+                        st.info(f"👤 {result.get('faces_detected', 0)} face(s) detected")
+                        
+                        suggestions = st.session_state.suggestions_engine.get_suggestions(
+                            emotion=result['emotion'],
+                            intensity=result.get('intensity', 'moderate'),
+                            confidence=result['confidence']
+                        )
+                        
+                        display_suggestions(suggestions)
+                        
+                        st.session_state.data_manager.save_mood_entry(
+                            analysis_result=result,
+                            analysis_type='face',
+                            suggestions=suggestions
+                        )
+                    else:
+                        st.error(f"Analysis failed: {result.get('error')}")
+                except Exception as e:
+                    st.error(f"Image analysis failed: {e}")
 
 def display_emotion_results(result, analysis_type):
     """Display emotion analysis results"""
